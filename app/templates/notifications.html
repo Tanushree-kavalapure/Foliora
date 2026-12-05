@@ -1,5 +1,0 @@
-{% extends "base.html" %}
-{% block content %}
-<h1>Notifications</h1>
-<ul>{% for n in items %}<li>{% if n.id in fresh %}<b>New:</b> {% endif %}{{ n.message }} <small>{{ n.created_at.strftime('%d %b, %H:%M') }}</small></li>{% else %}<li class="empty">Nothing yet.</li>{% endfor %}</ul>
-{% endblock %}

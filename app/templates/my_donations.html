@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block content %}
-<h1>My donations</h1>
-<div class="scroll"><table><tr><th>Book</th><th>Status</th><th>Librarian note</th><th>Date</th></tr>
-{% for d in items %}<tr><td>{{ d.title }}</td><td>{{ d.status }}</td><td>{{ d.notes }}</td><td>{{ d.created_at.strftime('%d %b %Y') }}</td></tr>
-{% else %}<tr><td colspan="4">No donations yet.</td></tr>{% endfor %}</table></div>
-{% endblock %}

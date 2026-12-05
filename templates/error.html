@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block title %}{{ code }}{% endblock %}{% block content %}<section class="empty-state error-state"><span>{{ code }}</span><h1>That page wandered off.</h1><p>{{ message }}</p><a class="btn" href="{{ url_for('index') }}">Back to Foliora</a></section>{% endblock %}

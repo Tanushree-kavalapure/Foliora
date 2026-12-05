@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}Discover a better way to read{% endblock %}
+{% block content %}
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow"><span class="pulse"></span> THE COMMUNITY READING NETWORK</div>
+  <h1>Good books<br>deserve <em>many</em><br>more readers.</h1>
+  <p class="hero-lead">Discover, borrow, donate and exchange books across your campus and community. One simple loop. Endless stories.</p>
+  <div class="hero-actions"><a class="btn" href="{{ url_for('books') }}">Explore the library <span>↗</span></a><a class="text-link" href="{{ url_for('register') }}">Become a member <span>→</span></a></div>
+  <div class="trust-line"><div class="avatar-stack"><i>R</i><i>A</i><i>M</i><i>+</i></div><span>Built around sharing, not shelf space.</span></div>
+ </div>
+ <div class="hero-art">
+  <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+  <div class="floating-note note-top">✦ A smarter way to share</div>
+  <div class="book-scene"><div class="book book-back"><span>THE<br>ALCHEMIST</span><small>PAULO COELHO</small></div><div class="book book-mid"><span>ATOMIC<br>HABITS</span><small>JAMES CLEAR</small></div><div class="book book-front"><span>THE<br>ART OF<br>READING</span><small>FOLIORA EDITION</small></div></div>
+  <div class="floating-note note-bottom"><span class="mini-icon">↗</span><span><b>Every book counts</b><small>Give a story another life</small></span></div>
+  <div class="sparkle s1">✳</div><div class="sparkle s2">✦</div>
+ </div>
+</section>
+<section class="stat-strip">
+ <div><strong>{{ stats.books }}</strong><span>Books in the loop</span></div><div><strong>{{ stats.available }}</strong><span>Ready to discover</span></div><div><strong>{{ stats.members }}</strong><span>Community members</span></div><div><strong>{{ stats.circulations }}</strong><span>Successful circulations</span></div>
+</section>
+<section class="section">
+ <div class="section-heading"><div><div class="eyebrow">HOW THE LOOP WORKS</div><h2>Reading is better <em>together.</em></h2></div><a class="text-link" href="{{ url_for('impact') }}">See our impact →</a></div>
+ <div class="feature-grid">
+  <article class="feature-card"><span class="feature-number">01</span><div class="feature-icon mint">⌕</div><h3>Discover</h3><p>Find your next favourite from books shared across the community.</p></article>
+  <article class="feature-card"><span class="feature-number">02</span><div class="feature-icon peach">↗</div><h3>Share</h3><p>Give books a second life by donating or exchanging what you've read.</p></article>
+  <article class="feature-card"><span class="feature-number">03</span><div class="feature-icon lilac">▦</div><h3>Track</h3><p>Follow every book's journey with its own digital QR Book Passport.</p></article>
+  <article class="feature-card"><span class="feature-number">04</span><div class="feature-icon yellow">✳</div><h3>Get matched</h3><p>Discover relevant reads with our smart, interest-based recommendations.</p></article>
+ </div>
+</section>
+<section class="section soft-section">
+ <div class="section-heading"><div><div class="eyebrow">FRESHLY IN THE LOOP</div><h2>Find a story worth <em>sharing.</em></h2></div><a class="text-link" href="{{ url_for('books') }}">Browse all books →</a></div>
+ <div class="book-grid">{% for book in featured %}{% include "_book_card.html" %}{% endfor %}</div>
+</section>
+<section class="cta-band"><div><div class="eyebrow light">YOUR BOOKS HAVE MORE TO GIVE</div><h2>Pass on a book.<br><em>Keep the story alive.</em></h2></div><a class="btn btn-light" href="{{ url_for('donate') if current_user else url_for('register') }}">Share your first book ↗</a></section>
+{% endblock %}

@@ -1,85 +1,43 @@
 # Foliora
 *One platform. Multiple communities. Unlimited stories.*
 
-All three phases: accounts and roles, catalogue, donation with verification, borrow / return / reserve,
-exchange, notifications, inventory, transaction log, and the seven special features with map, clubs and drives.
+A responsive Flask + SQLite prototype for community book discovery, donations, borrowing, exchanges, QR book passports, librarian approvals and transparent content-based recommendations.
 
-## Folder structure
-    Foliora/
-      config.py  run.py  seed.py  requirements.txt  .env.example
-      app/
-        __init__.py  models.py
-        blueprints/  auth, catalogue, donations, circulation, admin, exchanges, manage, common
-        services/    library, exchange, inventory, email
-        templates/   static/css  static/js
-      tests/test_phase1.py  tests/test_phase2.py
-
-## Setup (Windows PowerShell, inside Foliora)
-    git clone https://github.com/Tanushree-kavalapure/Foliora
-    cd Foliora
-    py -m venv .venv
-    .venv\Scripts\python -m pip install -r requirements.txt
-    copy .env.example .env      # then set SECRET_KEY and SEED_PASSWORD
-    .venv\Scripts\python seed.py
-    .venv\Scripts\python run.py
-
+## Run on Windows
+Double-click `run_windows.bat`, or in PowerShell:
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+copy .env.example .env      # then set BOOKLOOP_SECRET and SEED_PASSWORD
+.venv\Scripts\python app.py
+```
 Open http://127.0.0.1:5000
 
-Upgrading a Phase 1 database (keeps your data): `.venv\Scripts\python migrate.py`
-
-Daily due-date check: `.venv\Scripts\flask --app run reminders` (schedule it with Windows Task Scheduler).
-
-## Demo accounts (local use only)
-Before running `seed.py`, set `SEED_PASSWORD` (8+ characters) in `.env`. All demo accounts use it.
-If it is empty, `seed.py` generates a random password and prints it once.
-
-`member1..4@bookloop.demo`, `librarian1..4@bookloop.demo`, `admin1..4@bookloop.demo`.
-Librarians 1 and 4 manage SGBIT Library, 2 City Public School, 3 Community Shelf.
-
-## Design decisions
-- Public registration always creates a member. An admin grants librarian access.
-- A returned copy is held for the first person in the reservation queue.
-- The public passport page shows events and places, not readers' names.
+## Demo accounts
+`student@bookloop.demo` and `librarian@bookloop.demo`. Both use `SEED_PASSWORD`, set before the
+first start. If it is empty, a password is generated and printed once in the terminal.
 
 ## Tests
-    .venv\Scripts\python -m unittest discover -s tests -t .
+`.venv\Scripts\python -m unittest discover tests`
 
-## Test checklist
-| Flow | Phase | Check |
-|---|---|---|
-| Register / login | 1 | Register, sign out, sign in |
-| Donate -> verify | 1 | Member donates; librarian approves; copy appears |
-| Borrow -> return | 1 | Member borrows; librarian confirms return |
-| Reserve queue | 1 | Second member reserves; copy is held on return |
-| Exchange | 2 | Both list a book; request, accept, both confirm |
-| QR scan | 3 | Print labels; scan with camera or type copy number |
-| AI search | 3 | Discover page; keyword fallback without a key |
-| Analytics | 3 | Charts, date filter, CSV export, print to PDF |
+## What works
+- Registration and secure password hashing
+- Student and librarian sessions
+- Searchable book catalogue and category filtering
+- Donation form
+- Borrow and exchange requests
+- Librarian approve / reject / complete workflow
+- Per-book QR code pointing to its detail/passport page
+- Local, explainable keyword-based recommendation engine (no external AI API key required)
+- Community activity feed and impact dashboard
+- SQLite persistence
+- Map of book locations; librarians set coordinates (the starting ones are approximate demo values)
+- Printable QR labels and camera scanning for librarians
 
-## Upgrading from Phase 2
-    .venv\Scripts\python -m pip install -r requirements.txt
-    .venv\Scripts\python upgrade_data.py
+## Important prototype notes
+- The recommendation feature is a local content-matching engine, not a call to a large language model. In a viva, describe it accurately as a lightweight AI-inspired/content-based recommendation prototype.
+- Book covers use Open Library cover URLs and need internet access. The site has a visual fallback if a cover is unavailable.
+- This is a college demonstration prototype. Before production use, add email verification, rate limiting, stronger deployment configuration, privacy review, backups, and a proper lending/late-return policy.
 
-## AI features
-Put `ANTHROPIC_API_KEY` in `.env` (paid usage). Used for: natural-language search, cover identification and
-condition grading (model `claude-opus-5-5`, 20 calls per user per hour). Without it, search uses TF-IDF,
-cover identification is off and condition photos are reviewed by the librarian only.
-Recommendations and exchange matching are local scoring rules, not AI model calls.
 
-## Limits
-- Charts, maps and the scanner load libraries from public CDNs, so they need internet.
-- Phone cameras need HTTPS (or localhost) to scan.
-- Three-way exchange loops are suggested only, not recorded.
-- PDF export is the browser's print-to-PDF.
-
-## Data relationships
-Institution 1-n User, Copy, Drive, Club; Book 1-n Copy, Reservation, Review, Wishlist;
-Copy 1-n BorrowRecord, PassportEvent, ExchangeListing; ExchangeListing 1-n ExchangeRequest;
-Donation 1-1 AIReport, DriveDonation; Club 1-n ClubMember, ClubPost; Drive 1-n DriveParticipant.
-
-## Exchange rules
-- Member-listed books are not librarian-verified and cannot be borrowed.
-- Librarians see their own institution's log; member-to-member exchanges appear for admins only.
-
-## Screenshots to capture
-Home, catalogue, book detail, donation form, verification queue, loans, member dashboard, passport.
+The map and scanner load Leaflet, OpenStreetMap and html5-qrcode from the internet. Camera scanning works on localhost or HTTPS.

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}QR labels{% endblock %}
+{% block content %}<section class="section compact-section"><h1 class="noprint">QR <em>labels.</em></h1>
+<form class="tool-form noprint"><label>Book numbers, comma separated (blank for all)<input name="ids" value="{{ request.args.ids }}"></label><button class="btn btn-small">Show</button><button class="btn btn-small btn-outline" type="button" data-print>Print</button></form>
+<div class="labels">{% for b in books %}<figure><img src="{{ url_for('qr_code',book_id=b.id) }}" alt="QR for book {{ b.id }}"><figcaption>#{{ b.id }} {{ b.title }}</figcaption></figure>{% endfor %}</div></section>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static',filename='js/extras.js') }}"></script>{% endblock %}

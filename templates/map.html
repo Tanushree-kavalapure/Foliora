@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block title %}Book map{% endblock %}
+{% block content %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<section class="page-hero"><div class="eyebrow">FIND BOOKS NEARBY</div><h1>The book <em>map.</em></h1><p>See where available books are waiting.</p></section>
+<section class="section compact-section"><div id="map" class="map"></div>
+<ul>{% for p in places %}<li><b>{{ p.name }}</b>: {{ p.available }} available</li>{% endfor %}</ul>
+{% if unmapped %}<p class="muted">Not on the map yet: {{ unmapped|join(", ") }}</p>{% endif %}
+{% if current_user and current_user.role == 'librarian' %}<h2>Set a <em>location.</em></h2>
+<form method="post" action="{{ url_for('save_location') }}" class="tool-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Name (as on the book)<input name="name" required></label><label>Latitude<input type="number" step="any" min="-90" max="90" name="lat" required></label><label>Longitude<input type="number" step="any" min="-180" max="180" name="lng" required></label><button class="btn btn-small">Save</button></form>{% endif %}</section>
+<script type="application/json" id="map-data">{{ places|tojson }}</script>{% endblock %}
+{% block scripts %}<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="{{ url_for('static',filename='js/extras.js') }}"></script>{% endblock %}

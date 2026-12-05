@@ -1,5 +1,0 @@
-{% if picks %}<h2>Recommended for you</h2><div class="grid">
-{% for book, reason in picks %}<article class="card"><span class="tag">{{ book.genre }}</span>
-  <h3><a href="{{ url_for('catalogue.book_detail', book_id=book.id) }}">{{ book.title }}</a></h3>
-  <p>{{ book.author }}</p><small>{{ reason }}</small></article>{% endfor %}</div>
-<p><a href="{{ url_for('discover.preferences') }}">Change my preferences</a></p>{% endif %}

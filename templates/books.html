@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Explore books{% endblock %}
+{% block content %}
+<section class="page-hero"><div class="eyebrow">THE COMMUNITY CATALOGUE</div><h1>Find your next <em>chapter.</em></h1><p>Every book here has a story — and room for one more reader.</p>
+<form class="search-bar" method="get"><span>⌕</span><input name="q" value="{{ q }}" placeholder="Search title, author or topic…"><select name="category"><option value="">All categories</option>{% for c in categories %}<option value="{{ c }}" {% if category==c %}selected{% endif %}>{{ c }}</option>{% endfor %}</select><button class="btn">Search</button></form>
+</section>
+<section class="section compact-section"><div class="results-line"><span><b>{{ books|length }}</b> books found</span><a class="text-link" href="{{ url_for('recommendations') if current_user else url_for('login') }}">✳ Smart recommendations</a></div>
+ {% if books %}<div class="book-grid">{% for book in books %}{% include "_book_card.html" %}{% endfor %}</div>{% else %}<div class="empty-state"><span>⌕</span><h3>No books found just yet</h3><p>Try another search or category.</p><a class="btn" href="{{ url_for('books') }}">Clear filters</a></div>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,8 @@
+<article class="book-card">
+ <a class="cover-wrap" href="{{ url_for('book_detail',book_id=book.id) }}">
+  {% if book.cover %}<img src="{{ book.cover }}" alt="{{ book.title }} cover" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">{% endif %}
+  <div class="cover-fallback" {% if book.cover %}style="display:none"{% endif %}><span>{{ book.title[:1] }}</span><small>{{ book.category }}</small></div>
+  <span class="availability">{{ book.status }}</span>
+ </a>
+ <div class="book-info"><span class="category">{{ book.category }}</span><h3><a href="{{ url_for('book_detail',book_id=book.id) }}">{{ book.title }}</a></h3><p>{{ book.author }}</p><div class="book-meta"><span>{{ book.condition }}</span><a href="{{ url_for('book_detail',book_id=book.id) }}">View details ↗</a></div></div>
+</article>

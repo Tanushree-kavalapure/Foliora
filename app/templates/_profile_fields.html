@@ -1,6 +1,0 @@
-<label>Name<input name="name" required value="{{ request.form.name or current_user.name }}"></label>
-<label>City<input name="city" required value="{{ request.form.city or current_user.city }}"></label>
-{% if not current_user.is_authenticated or current_user.role == 'member' %}
-<label>Institution<select name="institution_id"><option value="">Community / Individual</option>
-{% for i in institutions %}<option value="{{ i.id }}" {% if current_user.institution_id == i.id %}selected{% endif %}>{{ i.name }}</option>{% endfor %}</select></label>
-{% endif %}
