@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Your reading preferences</h1>
+<form method="post" class="form">{% include "_csrf.html" %}
+  <fieldset><legend>Which genres do you enjoy?</legend>{% for g in genres %}<label class="check"><input type="checkbox" name="genres" value="{{ g }}" {% if g in chosen %}checked{% endif %}> {{ g }}</label>{% endfor %}</fieldset>
+  <label>Preferred language<input name="language" value="{{ item.language or '' }}" placeholder="English"></label>
+  <label>Topics you are curious about<input name="interests" value="{{ item.interests or '' }}" placeholder="space, programming, habits"></label>
+  <button>Save</button>
+</form>
+{% endblock %}

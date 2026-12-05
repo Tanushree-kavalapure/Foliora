@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<h1>Nearby collections</h1>
+<div id="map" class="map"></div>
+<ul>{% for p in places %}<li>{{ p.name }}, {{ p.city }}: {{ p.available }} available</li>{% endfor %}</ul>
+{% if missing %}<p class="empty">{{ missing }} institution(s) have no map location.</p>{% endif %}
+<script type="application/json" id="map-data">{{ places|tojson }}</script>
+<script src="{{ url_for('static', filename='js/extras.js') }}"></script>
+{% endblock %}

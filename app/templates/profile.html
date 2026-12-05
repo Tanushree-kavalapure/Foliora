@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Profile</h1><p>{{ current_user.email }} · {{ current_user.role }}</p>
+<form method="post" class="form">{% include "_csrf.html" %}{% include "_profile_fields.html" %}<button>Save</button></form>
+{% endblock %}

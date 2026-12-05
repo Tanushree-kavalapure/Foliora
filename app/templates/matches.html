@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Best matches for you</h1>
+{% for m in matches %}<article class="card"><h3>{{ m.percent }}% · {{ m.listing.copy.book.title }}</h3>
+  <p>Offered by {{ m.listing.owner.name }}. Offer your {{ m.offer.copy.book.title }}: {{ m.why }}.</p>
+  <form method="post" action="{{ url_for('exchanges.send', listing_id=m.listing.id) }}">{% include "_csrf.html" %}<input type="hidden" name="offered_id" value="{{ m.offer.id }}"><button>Request exchange</button></form></article>
+{% else %}<p class="empty">No matches yet. List a book and say which genres or titles you want.</p>{% endfor %}
+{% if loops %}<h2>Three-way loops</h2><p>All three readers would need to agree. Arrange these in person; the app records two-way swaps only.</p>
+<ul>{% for a, b, c in loops %}<li>You give {{ a.copy.book.title }} to {{ b.owner.name }}, who gives {{ b.copy.book.title }} to {{ c.owner.name }}, who gives {{ c.copy.book.title }} to you.</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

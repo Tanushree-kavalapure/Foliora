@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Edit copy #{{ copy.id }}</h1>
+<p>Title details apply to every copy of this book; condition applies to this copy.</p>
+<form method="post" class="form">{% include "_csrf.html" %}
+  {% for name in ('title', 'author', 'genre', 'language', 'isbn', 'description') %}
+  <label>{{ name|title }}<input name="{{ name }}" value="{{ copy.book[name] or '' }}"></label>{% endfor %}
+  <label>Condition<select name="condition">{% for c in conditions %}<option {% if c == copy.condition %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <button>Save</button>
+</form>
+{% endblock %}

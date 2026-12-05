@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Hello, {{ current_user.name }}</h1>
+<div class="grid">{% for label, value in impact.items() %}<div class="card stat"><b>{{ value }}</b>{{ label }}</div>{% endfor %}</div>
+{% include "_picks.html" %}
+<h2>Borrowed books</h2>
+<div class="scroll"><table><tr><th>Book</th><th>Due</th><th>Action</th></tr>
+{% for l in loans %}<tr><td>{{ l.copy.book.title }}</td>
+  <td>{{ l.due_on.strftime('%d %b %Y') }}{% if l.overdue %} <b class="late">Overdue</b>{% endif %}</td>
+  <td>{% if not l.extended and not l.overdue %}<form method="post" action="{{ url_for('circulation.extend', loan_id=l.id) }}">{% include "_csrf.html" %}<button>Extend once</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="3">No active loans.</td></tr>{% endfor %}</table></div>
+<h2>Reservations</h2>
+{% for r in holds %}<div class="row"><a href="{{ url_for('catalogue.book_detail', book_id=r.book_id) }}">{{ r.book.title }}</a>
+  <span>{{ 'Ready to collect' if r.status == 'ready' else 'Waiting' }}</span>
+  <form method="post" action="{{ url_for('circulation.cancel', reservation_id=r.id) }}">{% include "_csrf.html" %}<button class="danger">Cancel</button></form></div>
+{% else %}<p class="empty">No reservations.</p>{% endfor %}
+<h2>History</h2>
+<ul>{% for l in history %}<li>{{ l.copy.book.title }} · returned {{ l.returned_on.strftime('%d %b %Y') }}</li>{% else %}<li>Nothing returned yet.</li>{% endfor %}</ul>
+{% endblock %}

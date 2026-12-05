@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Login</h1>
+<form method="post" class="form">{% include "_csrf.html" %}
+  <label>Email<input type="email" name="email" required autocomplete="email"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button>Login</button>
+</form>
+{% endblock %}

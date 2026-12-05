@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Scan a Book Passport</h1>
+<div id="reader" class="scanner"></div>
+<form class="row"><label>Or type the copy number<input type="number" name="copy_id" min="1" required></label><button>Open</button></form>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="{{ url_for('static', filename='js/extras.js') }}"></script>
+{% endblock %}

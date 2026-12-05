@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Foliora</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <a class="brand" href="{{ url_for('catalogue.home') }}">Foliora</a>
+  <button id="menu" class="ghost" aria-expanded="false" aria-controls="links">Menu</button>
+  <nav id="links">
+    <a href="{{ url_for('catalogue.books') }}">Catalogue</a>
+    <a href="{{ url_for('catalogue.about') }}">About</a>
+    <a href="{{ url_for('discover.find') }}">Discover</a>
+    <a href="{{ url_for('discover.nearby') }}">Map</a>
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('circulation.dashboard') }}">Dashboard</a>
+      <a href="{{ url_for('donations.donate') }}">Donate</a>
+      <a href="{{ url_for('donations.mine') }}">My donations</a>
+      <a href="{{ url_for('auth.notifications') }}" aria-label="Notifications, {{ unread }} unread">&#128276;{% if unread %}<span class="badge">{{ unread }}</span>{% endif %}</a>
+      <a href="{{ url_for('exchanges.browse') }}">Exchange</a>
+      <a href="{{ url_for('exchanges.mine') }}">My exchanges</a>
+      <a href="{{ url_for('discover.matches') }}">Matches</a>
+      <a href="{{ url_for('discover.wishlist') }}">Wishlist</a>
+      <a href="{{ url_for('community.clubs') }}">Clubs</a>
+      <a href="{{ url_for('community.drives') }}">Drives</a>
+      {% if current_user.role in ('librarian', 'admin') %}
+        <a href="{{ url_for('donations.queue') }}">Verify</a>
+        <a href="{{ url_for('circulation.loans') }}">Loans</a>
+        <a href="{{ url_for('manage.inventory_page') }}">Inventory</a>
+        <a href="{{ url_for('manage.log') }}">Transactions</a>
+        <a href="{{ url_for('passport.scan') }}">Scan</a>
+        <a href="{{ url_for('passport.labels') }}">QR labels</a>
+        <a href="{{ url_for('community.dashboard') }}">Analytics</a>
+      {% endif %}
+      {% if current_user.role == 'admin' %}<a href="{{ url_for('admin.manage') }}">Admin</a>{% endif %}
+      <a href="{{ url_for('auth.profile') }}">Profile</a>
+      <form method="post" action="{{ url_for('auth.logout') }}">{% include "_csrf.html" %}<button class="ghost">Sign out</button></form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">Login</a><a href="{{ url_for('auth.register') }}">Register</a>
+    {% endif %}
+    <button id="theme" class="ghost" type="button">Light / dark</button>
+  </nav>
+</header>
+<div class="toasts" role="status">
+  {% for category, message in get_flashed_messages(with_categories=true) %}<div class="toast {{ category }}">{{ message }}</div>{% endfor %}
+</div>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer>One platform. Multiple communities. Unlimited stories.</footer>
+</body>
+</html>

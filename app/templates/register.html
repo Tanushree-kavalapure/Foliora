@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Create your account</h1>
+<form method="post" class="form">{% include "_csrf.html" %}
+  {% include "_profile_fields.html" %}
+  <label>Email<input type="email" name="email" required value="{{ request.form.email }}"></label>
+  <label>Password (8+ characters)<input type="password" name="password" minlength="8" required autocomplete="new-password"></label>
+  <p>New accounts are members. Librarian access is granted by the administrator.</p>
+  <button>Register</button>
+</form>
+{% endblock %}

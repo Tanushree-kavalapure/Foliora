@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Impact and analytics</h1>
+<form class="row noprint">
+  <label>From<input type="date" name="from" value="{{ request.args.get('from', '') }}"></label><label>To<input type="date" name="to" value="{{ request.args.to }}"></label>
+  {% if current_user.role == 'admin' %}<label>Institution<select name="institution"><option value="">All</option>{% for i in institutions %}<option value="{{ i.id }}" {% if request.args.institution == i.id|string %}selected{% endif %}>{{ i.name }}</option>{% endfor %}</select></label>{% endif %}
+  <button>Apply</button><button formaction="{{ url_for('community.export') }}" data-download>Export CSV</button><button type="button" data-print>Print / save as PDF</button>
+</form>
+<div class="grid">{% for label, value in report.cards.items() %}<div class="card stat"><b>{{ value }}</b>{{ label }}</div>{% endfor %}</div>
+<p><small>Estimates assume 0.4 kg of paper and 2.5 kg of CO2 avoided per book reuse. They are rough assumptions, not measurements.</small></p>
+<h2>Donated and borrowed by month</h2><canvas id="trend"></canvas><h2>Most borrowed genres</h2><canvas id="genres"></canvas><h2>Institutions</h2><canvas id="places"></canvas>
+<script type="application/json" id="report-data">{{ report|tojson }}</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/extras.js') }}"></script>
+{% endblock %}

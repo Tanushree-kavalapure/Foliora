@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="noprint">QR labels</h1>
+<form class="row noprint"><label>Copy numbers, comma separated (blank for all)<input name="ids" value="{{ request.args.ids }}"></label><button>Show</button><button type="button" data-print>Print</button></form>
+<div class="labels">{% for c in copies %}<figure><img src="{{ url_for('passport.qr', copy_id=c.id) }}" alt="QR for copy {{ c.id }}"><figcaption>#{{ c.id }} {{ c.book.title }}</figcaption></figure>{% endfor %}</div>
+<script src="{{ url_for('static', filename='js/extras.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Donate a book</h1>
+<form method="post" enctype="multipart/form-data" class="form">{% include "_csrf.html" %}
+  <label>Title<input name="title" required maxlength="200"></label>
+  <label>Author<input name="author" required maxlength="160"></label>
+  <label>ISBN (optional)<input name="isbn" maxlength="20"></label>
+  <label>Genre<input name="genre" required maxlength="60"></label>
+  <label>Language<input name="language" required value="English" maxlength="40"></label>
+  <label>Condition<select name="condition">{% for c in conditions %}<option {% if c == 'Good' %}selected{% endif %}>{{ c }}</option>{% endfor %}</select></label>
+  <label>Cover photo (JPG/PNG, up to 2 MB)<input type="file" name="cover" accept="image/jpeg,image/png"></label>
+  <label>Donate to<select name="institution_id"><option value="">Any institution</option>{% for i in institutions %}<option value="{{ i.id }}">{{ i.name }}</option>{% endfor %}</select></label>
+  <label>Condition photos (2 to 4: front, back, spine, pages)<input type="file" name="photos" accept="image/jpeg,image/png" multiple></label>
+  {% if ai_on %}<p><small>Condition photos are sent to Anthropic's AI service for an advisory grade. Do not include people or private details.</small></p>{% endif %}
+  {% if drives %}<label>Donation drive<select name="drive_id"><option value="">None</option>{% for d in drives %}<option value="{{ d.id }}" {% if request.args.drive == d.id|string %}selected{% endif %}>{{ d.title }} ({{ d.institution.name }})</option>{% endfor %}</select></label>{% endif %}
+  <button>Submit for verification</button>
+</form>
+{% endblock %}

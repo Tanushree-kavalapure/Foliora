@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>One platform. Multiple communities. Unlimited stories.</h1>
+  <p>Discover, donate, borrow and reserve books across schools, colleges and communities.</p>
+  <form class="row" action="{{ url_for('catalogue.books') }}">
+    <label class="sr" for="q">Search books</label><input id="q" name="q" placeholder="Title, author or topic">
+    <button>Search</button>
+  </form>
+</section>
+<div class="grid">{% for label, value in stats.items() %}<div class="card stat"><b>{{ value }}</b>{{ label }}</div>{% endfor %}</div>
+{% include "_picks.html" %}
+<h2>Recently added</h2>
+{% with items=featured %}{% include "_cards.html" %}{% endwith %}
+{% endblock %}

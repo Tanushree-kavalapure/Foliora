@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Wishlist</h1>
+<ul>{% for w in items %}<li><a href="{{ url_for('catalogue.book_detail', book_id=w.book_id) }}">{{ w.book.title }}</a> · {{ w.book.available_count }} available</li>
+{% else %}<li class="empty">Add books from their detail pages.</li>{% endfor %}</ul>
+{% endblock %}
